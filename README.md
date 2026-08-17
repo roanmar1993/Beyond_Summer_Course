@@ -1,4 +1,4 @@
-# 🤖 Arduino Autonomous Obstacle-Avoiding Car
+# 🤖 Arduino Autonomous Obstacle-Avoiding Car by TrROGER1993
 
 An educational autonomous robot car built with an **Arduino UNO**, **Sensor Shield V5.0**, **L298N motor driver**, **HC-SR04 ultrasonic sensor**, and a **servo motor**.
 
