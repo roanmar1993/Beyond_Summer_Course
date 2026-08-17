@@ -229,6 +229,41 @@ The Bluetooth version can also operate with Bluetooth disabled.
 > Make sure the servo connector orientation matches the `S`, `V`, and `G` markings on the Sensor Shield.
 
 ---
+## Bluetooth Module — HC-05 / HC-06
+
+The Bluetooth version uses `SoftwareSerial` so that the Arduino's normal USB serial connection remains available for the Serial Monitor.
+
+| Bluetooth Module | Sensor Shield / Arduino |
+|---|---|
+| VCC | 5V |
+| GND | GND |
+| TXD | D3 |
+| RXD | D4 |
+
+The corresponding code is:
+
+```cpp
+const int bluetoothRX = 3;
+const int bluetoothTX = 4;
+
+SoftwareSerial bluetooth(bluetoothRX, bluetoothTX);
+```
+
+### TX and RX Connection
+
+Serial communication uses crossed TX and RX connections:
+
+```text
+Bluetooth TXD ─────► Arduino D3 (RX)
+Bluetooth RXD ◄───── Arduino D4 (TX)
+```
+
+Therefore:
+
+- **D3** is the Arduino's Bluetooth receive pin (`bluetoothRX`).
+- **D4** is the Arduino's Bluetooth transmit pin (`bluetoothTX`).
+
+The Bluetooth module is only required when using the Bluetooth version of the project.
 
 ## L298N — Left Motor
 
@@ -260,65 +295,24 @@ The Bluetooth version can also operate with Bluetooth disabled.
 Arduino UNO + Sensor Shield V5.0
 
 D2  ───── HC-SR04 TRIG
+
+D3  ───── Bluetooth TXD → Arduino RX
+D4  ───── Bluetooth RXD ← Arduino TX
+
 D5  ───── L298N SpeedB
 D6  ───── L298N SpeedA
+
 D7  ───── HC-SR04 ECHO
+
 D9  ───── Servo Signal
+
 D10 ───── L298N Left_A
 D11 ───── L298N Left_B
 D12 ───── L298N Right_A
 D13 ───── L298N Right_B
 
-A4 / SDA ─ LCD SDA (optional)
-A5 / SCL ─ LCD SCL (optional)
-```
-
----
-
-# ⚠️ Power and Ground
-
-The motor driver and Arduino must have a **common ground**.
-
-```text
-Arduino / Sensor Shield GND
-           │
-           └──────── L298N GND
-```
-
-The motors should receive their power through the **L298N motor driver**, not directly from Arduino I/O pins.
-
-Be careful when powering motors, the servo, and the Arduino from the same source. Motors and servos can create voltage drops and electrical noise that may reset the Arduino or cause unstable sensor/LCD behavior.
-
----
-
-# 🖥️ Optional LCD
-
-The project supports an optional **16×2 I2C LCD**.
-
-The LCD uses I2C:
-
-| LCD | Arduino UNO |
-|---|---|
-| VCC | 5V |
-| GND | GND |
-| SDA | A4 / SDA |
-| SCL | A5 / SCL |
-
-Enable the LCD in the code with:
-
-```cpp
-const bool USE_LCD = true;
-```
-
-If the robot does not have an LCD:
-
-```cpp
-const bool USE_LCD = false;
-```
-
-The robot's autonomous behavior does not depend on the LCD.
-
----
+A4 / SDA ───── LCD SDA (optional)
+A5 / SCL ───── LCD SCL (optional)
 
 # 🎛️ Student Settings
 
