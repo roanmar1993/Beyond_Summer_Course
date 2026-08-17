@@ -313,8 +313,8 @@ D13 ───── L298N Right_B
 
 A4 / SDA ───── LCD SDA (optional)
 A5 / SCL ───── LCD SCL (optional)
-
-# 🎛️ Student Settings
+```
+## 🎛️ Student Settings
 
 The main parameters are located near the beginning of the Arduino program.
 
